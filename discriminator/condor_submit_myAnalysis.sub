@@ -1,0 +1,18 @@
+executable = /home/home1/institut_3a/ckuo/b-hive/scripts/discriminator/condor_run_myAnalysis.sh
+
+should_transfer_files = YES
+
+error  = err.$(ClusterId).$(ProcId)
+output = out.$(ClusterId).$(ProcId)
+log    = log.$(ClusterId).$(ProcId)
+
+request_memory    = 20000
+#request_GPUMemory = 2048
+request_GPUs      = 1
+request_CPUs = 1
+
+initialdir = /net/data_cms3a-1/ckuo/b-hive/condor
++JobFlavour = "tomorrow"
++RequestEnvironment = ""
+
+queue

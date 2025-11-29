@@ -1,0 +1,17 @@
+executable = /home/home1/institut_3a/ckuo/b-hive/condor_run_myAnalysis.bash
+
+should_transfer_files = YES
+
+error  = err.$(ClusterId).$(ProcId)
+output = out.$(ClusterId).$(ProcId)
+log    = log.$(ClusterId).$(ProcId)
+
+request_memory    = 10000
+request_GPUMemory = 5000
+#request_GPUs      = 1
+
+initialdir = /net/data_cms3a-1/ckuo/b-hive/condor
+
+requirements = (OpSys == "LINUX") && (Arch == "X86_64")
+
+queue
